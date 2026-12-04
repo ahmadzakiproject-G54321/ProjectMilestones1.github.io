@@ -1,0 +1,42 @@
+<div class="login-wrapper" style="background-color: #f4f8f4;">
+    <div class="kotak-login">
+        <div class="login-header">
+            <img src="bibitTanaman.png" alt="Logo Toko" style="width: 45px; height: auto;">
+            <h2>Daftar Akun Baru</h2>
+            <p>Bergabung menjadi pelanggan Toko Pupuk Ali</p>
+        </div>
+
+        <form onsubmit="prosesRegister(event)">
+            <div class="grup-input">
+                <label for="reg-nama">Nama Lengkap</label>
+                <input type="text" id="reg-nama" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="reg-email">Alamat Email</label>
+                <input type="email" id="reg-email" placeholder="Contoh: budi@email.com" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="reg-wa">Nomor WhatsApp</label>
+                <input type="text" id="reg-wa" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="reg-password">Kata Sandi</label>
+                <input type="password" id="reg-password" placeholder="Buat kata sandi" required>
+            </div>
+
+            <div class="grup-input">
+                <label for="reg-konfirmasi">Ulangi Kata Sandi</label>
+                <input type="password" id="reg-konfirmasi" placeholder="Ketik ulang kata sandi" required>
+            </div>
+
+            <button type="submit" class="btn-login">Daftar Sekarang</button>
+        </form>
+
+        <div class="login-footer">
+            <p>Sudah punya akun? <a href="halamanLogin.html" onclick="bukaLogin(event)">Masuk di sini</a></p>
+        </div>
+    </div>
+</div>

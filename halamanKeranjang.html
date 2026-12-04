@@ -1,0 +1,83 @@
+<section class="cart-page">
+    <a href="#" class="cart-continue-link" onclick="bukaProduct(event)">← Lanjut belanja</a>
+    <header class="cart-page-heading">
+        <p class="cart-kicker">Pesanan Anda</p>
+        <h1>Keranjang Belanja</h1>
+        <p>Periksa produk dan jumlah pesanan sebelum melanjutkan. Foto hanya ilustrasi.</p>
+    </header>
+    <div class="cart-layout">
+        <div class="cart-items" data-cart-items></div>
+        <aside class="cart-summary">
+            <h2>Ringkasan Pesanan</h2>
+            <div class="cart-summary-items" data-cart-summary-items></div>
+            <div class="cart-summary-subtotal">
+                <span>Subtotal</span>
+                <strong data-cart-subtotal></strong>
+            </div>
+            <div class="cart-summary-total">
+                <strong>Total</strong>
+                <strong data-cart-total></strong>
+            </div>
+            <button type="button" class="cart-checkout-button" onclick="checkoutKeranjang()" disabled>
+                Beli
+            </button>
+        </aside>
+    </div>
+
+<template data-cart-item-template>
+    <article class="cart-item">
+        <div class="cart-product-thumb">
+            <img class="cart-product-image" src="" alt="">
+        </div>
+        <div class="cart-item-details">
+            <h2></h2>
+            <p class="cart-unit-price"></p>
+            <div class="cart-quantity">
+                <button type="button" class="cart-quantity-button cart-quantity-minus">−</button>
+                <output aria-live="polite"></output>
+                <button type="button" class="cart-quantity-button cart-quantity-plus">+</button>
+            </div>
+        </div>
+        <div class="cart-item-total">
+            <strong></strong>
+            <button type="button" class="cart-remove-button">Hapus</button>
+        </div>
+    </article>
+</template>
+
+<template data-cart-summary-template>
+    <div class="cart-summary-line">
+        <span></span>
+        <strong></strong>
+    </div>
+</template>
+
+<template data-cart-empty-template>
+    <div class="cart-empty">
+        <div class="cart-empty-icon" aria-hidden="true">🛒</div>
+        <h2>Keranjang masih kosong</h2>
+        <p>Pilih produk yang Anda butuhkan untuk mulai berbelanja.</p>
+        <a href="#" class="btn-utama" onclick="bukaProduct(event)">Lihat Produk</a>
+    </div>
+</template>
+
+<template data-checkout-success-template>
+    <section class="checkout-success" role="status" aria-live="polite">
+        <div class="checkout-success-icon" aria-hidden="true">✓</div>
+        <p class="cart-kicker">Status pembelian</p>
+        <h1>Berhasil dibeli!</h1>
+        <p class="checkout-success-message">
+            Pembelian ini hanya simulasi. Tidak ada pembayaran yang diproses atau pesanan yang dikirim ke toko.
+        </p>
+        <div class="checkout-success-details">
+            <h2>Rincian pembelian</h2>
+            <div data-checkout-items></div>
+            <div class="checkout-success-total">
+                <span>Total</span>
+                <strong data-checkout-total></strong>
+            </div>
+        </div>
+        <a href="#" class="btn-utama" onclick="bukaProduct(event)">Kembali berbelanja</a>
+    </section>
+</template>
+</section>

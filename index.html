@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Toko Pupuk Ali - Solusi Pertanian Terbaik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Bagian Header & Navigasi -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="bibitTanaman.png" alt="Logo Toko" style="width: 30px; height: auto;">
+                <span class="logo-merek">Toko Pupuk Ali</span>
+            </a>
+
+            <!-- Bagian Tengah: Menu Navigasi -->
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="#" onclick="bukaAbout(event)">About</a>
+                <a href="#" onclick="bukaContact(event)">Contact</a>
+                <a href="#" onclick="bukaProduct(event)">Products</a>
+            </nav>
+
+            <!-- Bagian Kanan: Keranjang & Akun -->
+            <div class="nav-actions">
+                <a href="#" class="cart-btn" aria-label="Keranjang belanja" onclick="bukaKeranjang(event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-basket2" viewBox="0 0 16 16" style="color: #ffffff;">
+                        <path
+                            d="M4 10a1 1 0 0 1 2 0v2a1 1 0 0 1-2 0zm3 0a1 1 0 0 1 2 0v2a1 1 0 0 1-2 0zm3 0a1 1 0 1 1 2 0v2a1 1 0 0 1-2 0z" />
+                        <path
+                            d="M5.757 1.071a.5.5 0 0 1 .172.686L3.383 6h9.234L10.07 1.757a.5.5 0 1 1 .858-.514L13.783 6H15.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-.623l-1.844 6.456a.75.75 0 0 1-.722.544H3.69a.75.75 0 0 1-.722-.544L1.123 8H.5a.5.5 0 0 1-.5-.5v-1A.5.5 0 0 1 .5 6h1.717L5.07 1.243a.5.5 0 0 1 .686-.172zM2.163 8l1.714 6h8.246l1.714-6z" />
+                    </svg>
+                    <span class="cart-count" id="cart-count" aria-live="polite" hidden>0</span>
+                </a>
+                <a href="#" class="account-btn" onclick="bukaLogin(event)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-person-circle" viewBox="0 0 16 16">
+                        <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                        <path fill-rule="evenodd"
+                            d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- WADAH ISI UTAMA (Bagian ini yang akan berubah saat klik akun) -->
+    <main id="konten-utama">
+        <!-- Bagian Banner Utama -->
+        <section id="beranda" class="banner">
+            <div class="container">
+                <div class="banner-content">
+                    <h2>Suburkan Tanaman, Tingkatkan Hasil Panen</h2>
+                    <p>Menyediakan berbagai macam pupuk organik, anorganik, dan nutrisi tanaman berkualitas tinggi
+                        dengan
+                        harga bersahabat untuk petani Indonesia.</p>
+                    <a href="#" class="btn-utama" onclick="bukaProduct(event)">Lihat Katalog Pupuk</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Keunggulan Toko -->
+        <section id="tentang" class="keunggulan">
+            <div class="container">
+                <div class="box-keunggulan">
+                    <h3>100% Produk Asli</h3>
+                    <p>Jaminan kualitas langsung dari distributor resmi terpercaya.</p>
+                </div>
+                <div class="box-keunggulan">
+                    <h3>Harga Grosir & Eceran</h3>
+                    <p>Melayani pembelian skala kecil maupun kebutuhan perkebunan besar.</p>
+                </div>
+                <div class="box-keunggulan">
+                    <h3>Konsultasi Gratis</h3>
+                    <p>Bantuan pemilihan dosis pupuk yang tepat sesuai jenis tanaman Anda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Katalog Produk -->
+        <section id="produk" class="katalog">
+            <div class="container">
+                <h2 class="judul-section">Katalog Pupuk Unggulan</h2>
+                <p class="subjudul-section">Pilih kebutuhan nutrisi terbaik untuk lahan pertanian Anda</p>
+                <p class="photo-disclaimer">Foto hanya ilustrasi; kemasan produk dapat berbeda.</p>
+
+                <!-- Isi div ini akan diisi otomatis oleh produkStorage.js -->
+                <div class="daftar-produk"></div>
+                <div class="katalog-action">
+                    <a href="#" class="btn-utama" onclick="bukaProduct(event)">Lihat Semua Produk</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bagian Footer & Kontak -->
+    <footer id="kontak" class="footer">
+        <div class="container">
+            <div class="footer-kiri">
+                <div class="footer-logo">
+                    <img src="bibitTanaman.png" alt="Logo Toko" style="width: 30px; height: auto;">
+                    <h3>Toko Pupuk Ali</h3>
+                </div>
+                <p>Mitra terpercaya petani sejak 2022. Menyediakan berbagai sarana produksi pertanian terlengkap.</p>
+            </div>
+            <div class="footer-kanan">
+                <h4>Hubungi & Kunjungi Kami</h4>
+                <p><strong>Alamat:</strong> Jl. Alai, Kec. Sutera, Kab. Pesisir Selatan</p>
+                <p><strong>WhatsApp:</strong> 0812-3456-7890</p>
+                <p><strong>Jam Buka:</strong> Senin - Sabtu (07.30 - 17.00 WIB)</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Toko Pupuk Ali. Hak Cipta Dilindungi.</p>
+            <p><a href="sumberFotoProduk.html">Sumber foto produk</a></p>
+        </div>
+    </footer>
+
+    <!-- Script untuk memanggil isi file halamanLogin.html -->
+    <script>
+        function bukaLogin(event) {
+            event.preventDefault(); // Mencegah halaman berpindah
+
+            fetch('halamanLogin.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('File halamanLogin.html tidak ditemukan');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('konten-utama').innerHTML = html;
+                    window.scrollTo(0, 0);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Gagal memuat halaman login. Pastikan membuka web lewat server lokal (seperti Live Server / XAMPP).');
+                });
+        }
+
+        function bukaRegister(event) {
+            event.preventDefault();
+            fetch('halamanRegister.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('konten-utama').innerHTML = html;
+                    window.scrollTo(0, 0);
+                });
+        }
+
+        function bukaAbout(event) {
+            event.preventDefault();
+            fetch('halamanAbout.html')
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('konten-utama').innerHTML = html;
+                    window.scrollTo(0, 0);
+                });
+        }
+
+        function bukaContact(event) {
+            event.preventDefault();
+            fetch('halamanContact.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('File halamanContact.html tidak dapat dimuat');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('konten-utama').innerHTML = html;
+                    window.scrollTo(0, 0);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Gagal memuat halaman Contact. Silakan coba lagi.');
+                });
+        }
+
+        function bukaProduct(event) {
+            event.preventDefault();
+            fetch('halamanProduk.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('File halamanProduk.html tidak dapat dimuat');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('konten-utama').innerHTML = html;
+                    tampilkanProdukKeHTML();
+                    window.scrollTo(0, 0);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Gagal memuat halaman Produk. Silakan coba lagi.');
+                });
+        }
+    </script>
+    <!-- Panggil file JavaScript di bagian bawah sebelum </body> -->
+    <script src="produkStorage.js"></script>
+    <script src="akunStorage.js"></script>
+</body>
+
+</html>
